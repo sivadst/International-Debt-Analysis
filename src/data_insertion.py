@@ -87,7 +87,13 @@ def insert_data(cleaned_data_path):
         debt_records = df[['Country_ID', 'Indicator_ID', 'year', 'debt_value']].values.tolist()
         
         print(f"Inserting {len(debt_records)} Debt_Data records... (This may take a moment)")
-        debt_insert_query = "INSERT INTO Debt_Data (Country_ID, Indicator_ID, Year, Debt_Value) VALUES (%s, %s, %s, %s)"
+        debt_insert_query = """
+    INSERT INTO Debt_Data
+    (Country_ID, Indicator_ID, Year, Debt_Value)
+    VALUES (%s, %s, %s, %s)
+    ON DUPLICATE KEY UPDATE
+    Debt_Value = VALUES(Debt_Value)
+"""
         
         # Batch insert for performance
         batch_size = 5000

@@ -1,0 +1,72 @@
+{
+  "files": [
+    {
+      "file": "IDS_ALLCountries_Data.csv",
+      "rows": 62983,
+      "columns": 39,
+      "encoding": "cp1252",
+      "sha256": "5a8abf967d0124173f4b1f0a290abfc4932e55a4cf53752d6cd12e13b8c4dd90"
+    },
+    {
+      "file": "IDS_CountryMetaData.csv",
+      "rows": 134,
+      "columns": 30,
+      "encoding": "cp1252",
+      "sha256": "38cfbd527fe62380a94249d870654feca5c64a421ef53606960cbc8a697fba79"
+    },
+    {
+      "file": "IDS_SeriesMetaData.csv",
+      "rows": 574,
+      "columns": 12,
+      "encoding": "cp1252",
+      "sha256": "1468cdb9bcff5a11c60c23ff3d5131dcf86c55d71271d90883871027eb2d1eae"
+    },
+    {
+      "file": "IDS_FootNoteMetaData.csv",
+      "rows": 2673,
+      "columns": 5,
+      "encoding": "cp1252",
+      "sha256": "d923ac2109d73fe801c23a386e4e04bc780a6b193880ee7aafeeda2410413293"
+    },
+    {
+      "file": "Country-Series - Metadata.csv",
+      "rows": 375,
+      "columns": 4,
+      "encoding": "cp1252",
+      "sha256": "7a834524c186d8555a2f7216566a4b42dae49551c02b1e655d56e463c1eca6f5"
+    }
+  ],
+  "raw": 62983,
+  "invalid_ids": 5,
+  "duplicates": 0,
+  "valid": 62978,
+  "year_columns": 33,
+  "observed": 1345046,
+  "missing": 733228,
+  "missing_pct": 35.28062,
+  "invalid_numbers": 0,
+  "economies": 120,
+  "aggregates": 14,
+  "counterparts": [
+    "WLD"
+  ],
+  "indicators": 576,
+  "latest": 2024,
+  "missing_metadata": [
+    "DT.DOD.DIMF.US.CD",
+    "DT.INT.DIMF.US.CD",
+    "DT.INT.DSDR.CD"
+  ],
+  "metadata_only": [
+    "DT.NFL.NEBR.CD"
+  ],
+  "footnotes_without_observation": 1047,
+  "notes_without_wide_row": 0,
+  "pre_sample_footnotes": 871,
+  "forward_families": [
+    "DT.AMT",
+    "DT.DIS",
+    "DT.INT",
+    "DT.TDS"
+  ]
+}

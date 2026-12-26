@@ -18,8 +18,8 @@ from src.analysis import (
     observations,
     ranking,
 )
+from src.dashboard_config import mysql_configured
 from src.data_cleaning import CLEAN, REPORT, ROOT, STOCK, build
-from src.database_connection import mysql_configured
 
 st.set_page_config(layout="wide", page_icon=":material/public:")
 read_series = st.cache_data(

@@ -5,8 +5,8 @@ from unittest.mock import patch
 import pytest
 from streamlit.testing.v1 import AppTest
 
+from src.dashboard_config import mysql_configured
 from src.data_cleaning import ROOT
-from src.database_connection import mysql_configured
 
 
 @pytest.mark.parametrize(

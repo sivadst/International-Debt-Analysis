@@ -156,7 +156,7 @@ def table(frame, name):
         st.info("No records for this selection.")
         return
     shown = frame.copy()
-    for col in shown.select_dtypes(include="object"):
+    for col in shown:
         if col in (
             "value",
             "usd",

@@ -2,6 +2,8 @@
 
 **Selvasiva S · GUVI capstone · Python, MySQL 8 and Streamlit**
 
+[Open the public dashboard](https://international-debt-analysis.streamlit.app/)
+
 How much external debt did reporting economies owe at year-end, and how concentrated was it? This project turns five supplied World Bank files into a reproducible database, 30 checked SQL answers and a seven-page dashboard.
 
 In 2024, **120 economies reported USD 8.9399 trillion** in total external debt. The five largest balances represented **54.22%**. The calculation uses one year and one indicator, `DT.DOD.DECT.CD`. It excludes the 14 aggregate rows. These are sample figures and do not cover every economy worldwide.
@@ -33,7 +35,7 @@ $py = ".\.venv\Scripts\python.exe"
 & $py -m streamlit run dashboard/app.py
 ```
 
-Open [localhost:8501](http://localhost:8501). Without database settings the app starts in **Local dataset** mode. On first launch it can also generate the processed files automatically. The local SQL explorer shows the verified default result exports. Stop Streamlit with Ctrl+C before switching setup. For dashboard-only deployment use `requirements.txt`, Python 3.11 and the existing entry point `dashboard/app.py`.
+Open [localhost:8501](http://localhost:8501). The public app uses **Local dataset** mode with the bundled IDS files and verified MySQL exports. The dashboard only offers live MySQL when DB_NAME explicitly identifies a dedicated ids_ schema, DB_USER and DB_PASSWORD are present and the port is valid. Older database settings cannot select an unrelated schema. On first launch it can also generate the processed files automatically. The local SQL explorer shows the verified default result exports. Stop Streamlit with Ctrl+C before switching setup. For dashboard-only deployment use `requirements.txt`, Python 3.11 and the existing entry point `dashboard/app.py`.
 
 ### Run the live MySQL evaluation
 

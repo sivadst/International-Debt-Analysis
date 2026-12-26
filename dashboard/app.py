@@ -1,7 +1,6 @@
 """Streamlit entry point. All pages share the same economy and reporting scope."""
 
 import json
-import os
 import sys
 from pathlib import Path
 
@@ -20,6 +19,7 @@ from src.analysis import (
     ranking,
 )
 from src.data_cleaning import CLEAN, REPORT, ROOT, STOCK, build
+from src.database_connection import mysql_configured
 
 st.set_page_config(layout="wide", page_icon=":material/public:")
 read_series = st.cache_data(
@@ -430,13 +430,16 @@ try:
     audit = json.loads((REPORT / "audit.json").read_text())
     with st.sidebar:
         st.caption("REPORT SETTINGS")
+        configured = mysql_configured()
         mode = st.selectbox(
             "Data source",
-            ["MySQL", "Local dataset"],
-            index=0 if os.getenv("DB_USER") else 1,
+            ["MySQL", "Local dataset"] if configured else ["Local dataset"],
+            disabled=not configured,
             key="source",
         )
-        live = mode == "MySQL"
+        live = configured and mode == "MySQL"
+        if not live:
+            st.caption("Bundled IDS data · SQL results are saved MySQL exports.")
         stock = annual_changes(read_series(STOCK, live))
         year = st.selectbox(
             "Reporting year",
